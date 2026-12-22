@@ -1,0 +1,118 @@
+:root {
+  --hm-primary: #0f4c81;
+  --hm-primary-dark: #0a355a;
+  --hm-surface: #f4f7fb;
+  --hm-border: rgba(15, 76, 129, 0.12);
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background:
+    radial-gradient(circle at top right, rgba(15, 76, 129, 0.12), transparent 30%),
+    linear-gradient(180deg, #f8fbff 0%, #eef4fb 100%);
+  color: #132238;
+}
+
+.auth-page {
+  min-height: 100vh;
+  background:
+    linear-gradient(135deg, rgba(15, 76, 129, 0.94), rgba(10, 53, 90, 0.92)),
+    url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="220" height="220" viewBox="0 0 220 220" fill="none"%3E%3Cpath d="M0 20h220M0 60h220M0 100h220M0 140h220M0 180h220" stroke="white" stroke-opacity="0.08"/%3E%3C/svg%3E');
+  background-size: cover;
+}
+
+.auth-panel {
+  min-height: 100%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
+}
+
+.app-shell {
+  min-height: 100vh;
+}
+
+.app-shell__body {
+  display: flex;
+  min-height: calc(100vh - 112px);
+}
+
+.app-sidebar {
+  max-height: calc(100vh - 56px);
+  overflow-y: auto;
+  width: 280px;
+  flex: 0 0 280px;
+  min-height: 100%;
+  position: sticky;
+  top: 56px;
+  align-self: flex-start;
+}
+
+.sidebar-backdrop {
+  display: none;
+}
+
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  padding: 0.55rem 1rem;
+  border-radius: 0.85rem;
+  color: #132238;
+  text-decoration: none;
+  margin-bottom: 0.25rem;
+  transition: all 0.2s ease;
+}
+
+.sidebar-link:hover,
+.sidebar-link.active {
+  background: rgba(15, 76, 129, 0.08);
+  color: var(--hm-primary);
+}
+
+.app-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.app-footer {
+  border-top: 1px solid var(--hm-border);
+}
+
+.card {
+  border: 1px solid var(--hm-border);
+}
+
+@media (max-width: 991.98px) {
+  .app-shell__body {
+    flex-direction: column;
+  }
+
+  .app-sidebar {
+    width: 300px;
+    flex-basis: auto;
+    position: fixed;
+    top: 56px;
+    left: 0;
+    height: calc(100vh - 56px);
+    z-index: 1030;
+    transform: translateX(-100%);
+    transition: transform 0.25s ease;
+  }
+
+  .app-sidebar.open {
+    transform: translateX(0);
+  }
+
+  .sidebar-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 35, 60, 0.35);
+    z-index: -1;
+  }
+}

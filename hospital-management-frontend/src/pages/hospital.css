@@ -1,0 +1,54 @@
+.hm-page {
+  max-width: 1500px;
+  margin: auto;
+}
+.hm-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+  gap: 1rem;
+}
+.hm-tile {
+  background: white;
+  border: 1px solid #d8e4ed;
+  border-radius: 1rem;
+  padding: 1.3rem;
+  color: #175777;
+  text-decoration: none;
+  font-weight: 600;
+}
+.hm-tile:hover {
+  border-color: #237fa1;
+  box-shadow: 0 5px 18px #123a5020;
+}
+.hm-tile strong {
+  display: block;
+  font-size: 1.9rem;
+  color: #123451;
+  margin-top: 1rem;
+  overflow-wrap: anywhere;
+}
+.hm-tile small {
+  color: #597084;
+  font-weight: 400;
+}
+.hm-page :is(td, th) {
+  padding: 1rem;
+  min-width: 6rem;
+  max-width: 30rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.hm-page th {
+  font-size: 0.85rem;
+  color: #345470;
+}
+.hm-dialog {
+  border: none;
+  border-radius: 1rem;
+  width: min(94vw, 480px);
+  padding: 1.6rem;
+  color: #123451;
+}
+.hm-dialog::backdrop {
+  background: #0d254688;
+}
